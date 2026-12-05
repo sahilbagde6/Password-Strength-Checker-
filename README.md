@@ -1,36 +1,31 @@
-# Password-Strength-Checker-
-Python-based password strength checker
+# Password Strength Checker
 
-import re
+A small Python command-line demo that scores a password against five simple checks.
 
-def check_password_strength(password):
-    strength = 0
-    remarks = ""
+## Run
 
-    # Check length
-    if len(password) >= 8:
-        strength += 1
-    if re.search(r"[A-Z]", password):
-        strength += 1
-    if re.search(r"[a-z]", password):
-        strength += 1
-    if re.search(r"[0-9]", password):
-        strength += 1
-    if re.search(r"[!@#$%^&*(),.?\":{}|<>]", password):
-        strength += 1
+Requires Python 3. From this directory, run:
 
-    # Remarks
-    if strength <= 2:
-        remarks = "Weak ❌"
-    elif strength == 3:
-        remarks = "Moderate ⚠️"
-    elif strength >= 4:
-        remarks = "Strong ✅"
+```sh
+python Password-Strength-Checker.py
+```
 
-    return strength, remarks
+On some systems, use `python3` instead. Enter a sample value when prompted; the script prints a score from 0 to 5 and a Weak, Moderate, or Strong label.
 
+## What the score means
 
-if __name__ == "__main__":
-    pwd = input("Enter your password: ")
-    score, remark = check_password_strength(pwd)
-    print(f"Password Strength: {score}/5 → {remark}")
+The script awards one point for each of these checks:
+
+- At least 8 characters
+- At least one uppercase letter
+- At least one lowercase letter
+- At least one digit
+- At least one character from its configured punctuation set
+
+Scores of 0–2 are labeled Weak, 3 Moderate, and 4–5 Strong.
+
+## Limitations and safe use
+
+This is an educational heuristic, not a security audit. It does not measure actual guessability, check against known breached passwords, or account for common words and predictable patterns. A “Strong” result is not a guarantee that a password is safe.
+
+Prefer a long, unique password or passphrase generated and stored by a reputable password manager. Do not enter a real password into this demo: terminal input is visible while typing, and the checker does not provide production-grade password assessment.
